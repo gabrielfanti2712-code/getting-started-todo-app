@@ -1,6 +1,7 @@
 const waitPort = require('wait-port');
 const fs = require('fs');
 const mysql = require('mysql2');
+const { log } = require('../logger');
 
 const {
     MYSQL_HOST: HOST,
@@ -26,6 +27,7 @@ async function init() {
         port: 3306,
         timeout: 10000,
         waitForDns: true,
+        output: 'silent',
     });
 
     pool = mysql.createPool({
@@ -43,7 +45,7 @@ async function init() {
             (err) => {
                 if (err) return rej(err);
 
-                console.log(`Connected to mysql db at host ${HOST}`);
+                log('info', 'connected to mysql', { host: HOST });
                 acc();
             },
         );

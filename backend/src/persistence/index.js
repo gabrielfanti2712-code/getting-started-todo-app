@@ -1,4 +1,5 @@
 const { dbErrors } = require('../metrics');
+const { log } = require('../logger');
 
 const impl = process.env.MYSQL_HOST ? require('./mysql') : require('./sqlite');
 
@@ -11,6 +12,7 @@ const instrument =
         } catch (err) {
             const code = err.code || 'UNKNOWN';
             dbErrors.inc({ operation, code });
+            log('error', 'database operation failed', { operation, code });
             throw err;
         }
     };

@@ -1,5 +1,6 @@
 const sqlite3 = require('sqlite3').verbose();
 const fs = require('fs');
+const { log } = require('../logger');
 const location = process.env.SQLITE_DB_LOCATION || '/etc/todos/todo.db';
 
 let db, dbAll, dbRun;
@@ -14,8 +15,7 @@ function init() {
         db = new sqlite3.Database(location, (err) => {
             if (err) return rej(err);
 
-            if (process.env.NODE_ENV !== 'test')
-                console.log(`Using sqlite database at ${location}`);
+            log('info', 'using sqlite database', { location });
 
             db.run(
                 'CREATE TABLE IF NOT EXISTS todo_items (id varchar(36), name varchar(255), completed boolean)',
