@@ -1,12 +1,16 @@
 const express = require('express');
 const app = express();
 const db = require('./persistence');
+const { metricsMiddleware, metricsHandler } = require('./metrics');
 const getGreeting = require('./routes/getGreeting');
 const getItems = require('./routes/getItems');
 const addItem = require('./routes/addItem');
 const updateItem = require('./routes/updateItem');
 const deleteItem = require('./routes/deleteItem');
 
+// /metrics est déclarée avant le middleware pour ne pas compter les scrapes
+app.get('/metrics', metricsHandler);
+app.use(metricsMiddleware);
 app.use(express.json());
 app.use(express.static(__dirname + '/static'));
 

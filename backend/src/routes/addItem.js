@@ -1,5 +1,6 @@
 const db = require('../persistence');
 const { v4: uuid } = require('uuid');
+const { todoOperations } = require('../metrics');
 
 module.exports = async (req, res) => {
     const item = {
@@ -9,5 +10,6 @@ module.exports = async (req, res) => {
     };
 
     await db.storeItem(item);
+    todoOperations.inc({ operation: 'created' });
     res.send(item);
 };
